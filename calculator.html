@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mathematical Operations</title>
+    <link rel="stylesheet" href="calculator.css">
+</head>
+
+<body>
+
+    <div class="calculator">
+        <h2>Mathematical Operations</h2>
+
+        <label>Enter first number:</label>
+        <input type="number" id="num1">
+
+        <br><br>
+
+        <label>Enter second number:</label>
+        <input type="number" id="num2">
+
+        <br><br>
+
+        <button onclick="calculate('add')">Addition</button>
+        <button onclick="calculate('sub')">Subtraction</button>
+
+        <br>
+
+        <button onclick="calculate('mul')">Multiplication</button>
+        <button onclick="calculate('div')">Division</button>
+
+        <br>
+
+        <button onclick="calculate('mod')">Modulus</button>
+        <button onclick="calculate('pow')">Power</button>
+
+        <h3 id="result">Result: </h3>
+    </div>
+
+    <script>
+        function calculate(operation) {
+
+            let num1 = parseFloat(document.getElementById("num1").value);
+            let num2 = parseFloat(document.getElementById("num2").value);
+
+            let result;
+
+            if (isNaN(num1) || isNaN(num2)) {
+                document.getElementById("result").innerHTML =
+                    "Result: Please enter both numbers";
+                return;
+            }
+
+            if (operation === "add") {
+                result = num1 + num2;
+            }
+            else if (operation === "sub") {
+                result = num1 - num2;
+            }
+            else if (operation === "mul") {
+                result = num1 * num2;
+            }
+            else if (operation === "div") {
+                if (num2 === 0) {
+                    document.getElementById("result").innerHTML =
+                        "Result: Cannot divide by zero";
+                    return;
+                }
+                result = num1 / num2;
+            }
+            else if (operation === "mod") {
+                result = num1 % num2;
+            }
+            else if (operation === "pow") {
+                result = num1 ** num2;
+            }
+
+            document.getElementById("result").innerHTML =
+                "Result: " + result;
+        }
+    </script>
+
+</body>
+</html>
